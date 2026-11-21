@@ -53,7 +53,7 @@ public class CombatScreen extends DemoScreen {
     /** The attacker's own reaction to landing a hit: freeze the world for a few frames. */
     static final float HIT_STOP = 0.08f;
 
-    static final InputControls HERO_1 = InputControls.wasd(Input.Keys.SPACE).gamepad(0);
+    static final InputControls HERO_1 = InputControls.wasd(Input.Keys.SPACE).addGamepad(0);
     static final InputControls HERO_2 = InputControls.arrows(Input.Keys.ENTER);
 
     final EnemyFactory enemies;
