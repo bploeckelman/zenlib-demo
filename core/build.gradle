@@ -27,7 +27,7 @@ dependencies {
   api "space.earlygrey:shapedrawer:$shapeDrawerVersion"
   api "space.earlygrey:simple-graphs:$simpleGraphsVersion"
 
-  api "com.zendogames:zenlib:$zenlibVersion"
+  api "com.github.zendo-games:zenlib:$zenlibVersion"
 
   annotationProcessor "org.projectlombok:lombok:$lombokVersion"
   compileOnly "org.projectlombok:lombok:$lombokVersion"

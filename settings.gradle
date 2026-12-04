@@ -7,15 +7,12 @@ plugins {
 // if you want to temporarily disable a subproject.
 include 'lwjgl3', 'core', 'teavm'
 
-// Builds zenlib from the sibling checkout, replacing the 'com.zendogames:zenlib' dependency.
-// Pass -PzenlibPublished to ignore the checkout and resolve the published artifact instead.
-def zenlibCheckout = file('../zenlib')
-def usePublished = providers.gradleProperty('zenlibPublished').isPresent()
-if (zenlibCheckout.exists() && !usePublished) {
-  includeBuild(zenlibCheckout) {
+// zenlib resolves from JitPack at zenlibVersion by default.
+// With -PzenlibLocal (or zenlibLocal in gradle.properties) it is built from the sibling checkout instead.
+if (providers.gradleProperty('zenlibLocal').isPresent()) {
+  includeBuild('../zenlib') {
     dependencySubstitution {
       substitute module('com.github.zendo-games:zenlib') using project(':')
     }
   }
 }
-
