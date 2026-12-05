@@ -55,7 +55,6 @@ public class MenuScreen extends DemoScreen {
                 .button(back, Input.Keys.ESCAPE);
 
         initializeUI();
-        debugViews.add(DebugViews.input(game.input));
     }
 
     @Override

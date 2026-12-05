@@ -1,7 +1,6 @@
 package com.zendogames.zenlibdemo.ecs;
 
 import com.badlogic.gdx.maps.MapObject;
-import com.badlogic.gdx.maps.tiled.objects.TiledMapTileMapObject;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.zendogames.zenlib.tilemap.TiledProps;
 
@@ -18,9 +17,7 @@ public class GameTiledProps {
 
     /** A property of the tile a tile object was placed with, else {@code fallback}; non-tile objects return the fallback. */
     public static <T> T tileGet(MapObject object, String name, T fallback, Class<T> type) {
-        if (!(object instanceof TiledMapTileMapObject tile)) return fallback;
-        var value = tile.getTile().getProperties().get(name);
-        return (value == null) ? fallback : cast(object, name, value, type);
+        return TiledProps.get(object, name, fallback, type);
     }
 
     /** Variant of {@link TiledProps#enumOf} which uses {@link #tileGet} to lookup the property from a tile rather than a class property. */

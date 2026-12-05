@@ -12,6 +12,7 @@ import com.zendogames.zenlib.ecs.components.Behavior;
 import com.zendogames.zenlib.ecs.components.Mover;
 import com.zendogames.zenlib.ecs.components.Name;
 import com.zendogames.zenlib.ecs.components.Position;
+import com.zendogames.zenlib.ecs.movement.platformer.PlatformerMode;
 import com.zendogames.zenlib.ecs.movement.platformer.PlatformerMotion;
 import com.zendogames.zenlib.ecs.movement.platformer.PlatformerTuning;
 import com.zendogames.zenlib.ecs.systems.*;
@@ -54,13 +55,16 @@ public class MovementScreen extends DemoScreen {
     static final int FLOOR       = WALL;   // top of the bottom wall
 
     static final InputControls HERO_1 = InputControls.wasd(Input.Keys.SPACE).addGamepad(0);
-    static final InputControls HERO_2 = InputControls.arrows(Input.Keys.ENTER);
+    static final InputControls HERO_2 = InputControls.arrows(Input.Keys.ENTER).addGamepad(1);
 
     final EnemyFactory enemies;
     final ContactSystem contactSystem;
 
     Entity hero;
     boolean highJump = false;
+    // Jump readout: where the hero last stood or hung, and the highest it got since
+    int restY, peakY;
+    boolean airborne;
 
     public MovementScreen(ZenGame game) {
         super(game, /*withCollision*/ true);
@@ -89,9 +93,11 @@ public class MovementScreen extends DemoScreen {
                 .add("hurt hero",             Input.Keys.U, () -> requestHero(HeroState.HURT))
                 .add("kill hero",             Input.Keys.K, () -> requestHero(HeroState.DEAD))
                 .add("revive hero",           Input.Keys.V, this::reviveHero)
+                .add("GAMEPADS",              Input.Keys.J, ZenFlag.GAMEPADS::toggle)
                 .add("LOG_STATE",             Input.Keys.G, ZenFlag.LOG_STATE::toggle)
                 .add("hit-stop 0.5s",         Input.Keys.P, () -> Time.pauseFor(0.5f))
-                .add("rebuild level",         Input.Keys.R, () -> { world.clear(); buildLevel(); });
+                .add("rebuild level",         Input.Keys.R, () -> { world.clear(); buildLevel(); })
+        ;
     }
 
     private void buildLevel() {
@@ -161,5 +167,20 @@ public class MovementScreen extends DemoScreen {
         var view = new WorldView(worldCamera, VIEW_WIDTH, VIEW_HEIGHT);
         view.clearColor.set(Color.LIGHT_GRAY);
         return view;
+    }
+
+    @Override
+    protected void afterWorldUpdate(float dt) {
+        if (!hero.isAlive()) return;
+        var motion = Mover.get(hero).motion(PlatformerMotion.class);
+        int y = Position.get(hero).y;
+        if (motion.grounded || motion.mode == PlatformerMode.LEDGE) {
+            if (airborne && peakY > restY) Log.info(TAG, "rose %d px from y %d", peakY - restY, restY);
+            airborne = false;
+            restY = peakY = y;
+        } else {
+            airborne = true;
+            peakY = Math.max(peakY, y);
+        }
     }
 }

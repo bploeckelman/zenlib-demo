@@ -107,7 +107,7 @@ public class Factory {
                         6, 10, 0.2f,            // wall: slide speed, jump speed x, steer-lock time
                         ledgeGrab, 0.25f, 0.1f, // ledge: grab rule, reach, regrab time
                         20, 0.2f, 0.4f));       // dash: speed, time, cooldown
-        var inputControls = InputControls.wasd(com.badlogic.gdx.Input.Keys.SPACE);
+        var inputControls = InputControls.wasd(com.badlogic.gdx.Input.Keys.SPACE).addGamepad(0);
         return world.createEntity()
                 .add(new Name("player"))
                 .add(new Position(x, y))

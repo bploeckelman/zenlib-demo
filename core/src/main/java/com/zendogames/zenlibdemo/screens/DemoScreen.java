@@ -58,8 +58,10 @@ public abstract class DemoScreen extends ZenScreen {
         this.factory = new Factory(world, pixel);
         this.collision = withCollision ? new CollisionWorld(world) : null;
         this.actions = new DebugActions();
+        this.simulationStep = world.step;
         this.debugViews.add(actions);                // 'Screen' section first, after the switcher Main pins
         this.debugViews.add(DebugViews.ecs(world));
+        this.debugViews.add(DebugViews.input(game.input));
         ZenAtlas.SPRITES.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         SensorDraw.TERRAIN.a = OVERLAY_ALPHA;
         SensorDraw.ONE_WAY.a = OVERLAY_ALPHA;
